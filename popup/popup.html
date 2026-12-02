@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Leta All-in-One Video</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <header class="header">
+    <span class="title">Leta All-in-One Video</span>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Features">
+    <button type="button" class="tab" role="tab" id="tab-quality" aria-controls="panel-quality" data-feature="quality">Quality</button>
+    <button type="button" class="tab" role="tab" id="tab-speed" aria-controls="panel-speed" data-feature="speed">Speed</button>
+    <button type="button" class="tab" role="tab" id="tab-ultrawide" aria-controls="panel-ultrawide" data-feature="ultrawide">UltraWide</button>
+    <button type="button" class="tab" role="tab" id="tab-continuePlaying" aria-controls="panel-continuePlaying" data-feature="continuePlaying">Continue</button>
+  </div>
+
+  <div class="panels">
+
+    <section class="panel" role="tabpanel" id="panel-quality" aria-labelledby="tab-quality" data-feature="quality">
+      <label class="feature-row" for="quality-enabled">
+        <span class="feature-name">Force video quality</span>
+        <span class="toggle" title="Enable or disable this feature">
+          <input type="checkbox" id="quality-enabled">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <fieldset class="controls" id="quality-controls">
+        <label class="field-label" for="quality-preferred">Preferred quality</label>
+        <select id="quality-preferred"></select>
+        <p class="hint">Applied to every video on youtube.com. If a video does not offer your choice, the closest lower quality is used instead.</p>
+      </fieldset>
+    </section>
+
+    <section class="panel" role="tabpanel" id="panel-speed" aria-labelledby="tab-speed" data-feature="speed" hidden>
+      <label class="feature-row" for="speed-enabled">
+        <span class="feature-name">Default video speed</span>
+        <span class="toggle" title="Enable or disable this feature">
+          <input type="checkbox" id="speed-enabled">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <fieldset class="controls" id="speed-controls">
+        <label class="field-label" for="speed-rate">Speed</label>
+        <select id="speed-rate"></select>
+        <p class="hint">Applied when each video on youtube.com loads. YouTube Shorts are skipped. Change the speed on a single video with YouTube's own menu and it stays that way until the next video.</p>
+      </fieldset>
+    </section>
+
+    <section class="panel" role="tabpanel" id="panel-ultrawide" aria-labelledby="tab-ultrawide" data-feature="ultrawide" hidden>
+      <label class="feature-row" for="ultrawide-enabled">
+        <span class="feature-name">Fill the screen</span>
+        <span class="toggle" title="Enable or disable this feature">
+          <input type="checkbox" id="ultrawide-enabled">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <fieldset class="controls" id="ultrawide-controls">
+        <label class="field-label" for="ultrawide-mode">Crop mode</label>
+        <select id="ultrawide-mode">
+          <option value="auto">Auto detect black bars</option>
+        </select>
+
+        <div id="ultrawide-alignment-field">
+          <label class="field-label field-label--spaced" for="ultrawide-alignment">Crop alignment</label>
+          <select id="ultrawide-alignment"></select>
+        </div>
+
+        <label class="field-label field-label--spaced" for="ultrawide-zoom">Zoom (<span id="ultrawide-zoom-value">100%</span>)</label>
+        <input type="range" id="ultrawide-zoom">
+
+        <label class="toggle-row" for="ultrawide-stretch">
+          <span class="field-label field-label--inline">Stretch instead of crop</span>
+          <span class="toggle">
+            <input type="checkbox" id="ultrawide-stretch">
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="toggle-row" for="ultrawide-shorts">
+          <span class="field-label field-label--inline">Disable on YouTube Shorts</span>
+          <span class="toggle">
+            <input type="checkbox" id="ultrawide-shorts">
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <p class="hint">Auto detect scans the playing video for black bars every second or so, on any site. Pick a fixed ratio instead if a site needs it forced.</p>
+      </fieldset>
+    </section>
+
+    <section class="panel" role="tabpanel" id="panel-continuePlaying" aria-labelledby="tab-continuePlaying" data-feature="continuePlaying" hidden>
+      <label class="feature-row" for="continuePlaying-enabled">
+        <span class="feature-name">Keep playing</span>
+        <span class="toggle" title="Enable or disable this feature">
+          <input type="checkbox" id="continuePlaying-enabled">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <p class="hint hint--first">When YouTube or YouTube Music asks "Continue watching?", the prompt is closed and playback resumes. It only does this after you have not clicked or typed on the page for 5 seconds, so a prompt you are actually looking at is left alone.</p>
+    </section>
+
+  </div>
+
+  <div class="status" id="status">Saved</div>
+
+  <a class="letalab-link" href="https://letalab.eu" target="_blank" rel="noopener noreferrer">
+    <img src="../icons/favicon.png" alt="" class="letalab-icon">
+    <span>Visit LetaLab.eu</span>
+  </a>
+
+  <footer class="footer">Runs locally - no tracking, no network calls</footer>
+
+  <script src="../shared-constants.js"></script>
+  <script src="popup.js"></script>
+</body>
+
+</html>

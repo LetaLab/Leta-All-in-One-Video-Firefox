@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy - Leta All-in-One Video</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="container policy">
+    <h1>Privacy Policy - Leta All-in-One Video</h1>
+    <p class="updated">Last updated: December 2, 2026</p>
+
+    <p>
+    Leta All-in-One Video is a browser extension for Chrome, Edge, Brave, and other
+    Chromium-based browsers, and for Firefox on both desktop and Android, that bundles four
+    video helpers in one popup: it sets your preferred
+    YouTube video quality, sets a default playback speed on YouTube, finds black bars around a
+    playing video and crops, zooms, or stretches the picture to fill its own box, and closes
+    YouTube's "Continue watching?" prompt so playback carries on. Each helper has its own switch
+    and all four are off until you turn them on. The Chromium and Firefox builds do the same
+    things and are covered by this one policy.
+    </p>
+
+    <h2>Summary</h2>
+    <p>
+    This extension does <strong>not</strong> collect, transmit, sell, or share any personal
+    information. There is no analytics, no crash reporting, no telemetry, and no update-check
+    pings of any kind - the extension never contacts any server, including one of its own. To
+    find black bars automatically, the UltraWide feature does briefly look at the pixels of the
+    video you are watching, entirely inside your own browser; the sections below explain exactly
+    what that means and why it never leaves your device. The only data the extension stores is
+    eleven small settings (which of the four features are switched on, and the quality, speed,
+    and crop choices you made), and that data never leaves your browser.
+    </p>
+
+    <h2>What data is stored, and where</h2>
+    <p>
+    The extension stores exactly eleven values, together in one settings object, using the
+    browser's built-in <code>chrome.storage.local</code> API (not
+    <code>chrome.storage.sync</code> - these settings stay on this device and are not carried
+    through your browser account's sync):
+    </p>
+    <ul>
+      <li>Quality: whether it is on, and your preferred video quality</li>
+      <li>Speed: whether it is on, and your chosen default speed</li>
+      <li>UltraWide: whether it is on, your crop mode (auto detect, or one of the fixed ratios), your crop alignment, your zoom level, whether stretch is used instead of crop, and whether YouTube Shorts are skipped</li>
+      <li>Continue: whether it is on</li>
+    </ul>
+    <p>
+    This storage is provided by the browser itself, not by us. The extension developer never
+    receives, sees, or has access to this data on any server, because no such server exists for
+    this extension.
+    </p>
+    <p>
+    When this extension updates Leta Go UltraWide or Leta Change YouTube Quality, the older
+    extension's saved settings are read once from the same local storage, converted to the
+    values above, and then removed. This happens on your device only, and only once. It
+    applies to the Chromium build only: the Firefox build is a separate listing, so there
+    is nothing to carry over.
+    </p>
+
+    <h2>What the extension accesses on every page, and why</h2>
+    <p>
+    To find and crop the right video, the UltraWide feature runs on every page and every frame -
+    there is no way to know in advance which site, or which frame on that site, has the video
+    player. While UltraWide is switched off, this script only reads your settings and waits. When
+    it is on, it looks for a video element (a short list of known player selectors first, then
+    the largest visible one as a fallback) and, once found, applies a CSS crop to that element.
+    In Auto detect mode it also looks at the on-screen size, and computed background color, of a
+    small number of elements around the video. It does not read page text, forms, cookies, page
+    navigation, links, images, or any other content on the page.
+    </p>
+    <p>
+    When "Auto detect" mode is active, the extension draws the currently playing video frame
+    onto a small offscreen canvas inside your browser and checks its brightness along each edge
+    to work out where any black bars are. That pixel data is used immediately to decide on a
+    crop, is never written to storage, never leaves your device, and never reaches any server,
+    ours or anyone else's. Fixed ratio modes (4:3, 16:10, 16:9, 2:1, 21:9, 2.39:1) don't do this
+    at all - they only read the video's own encoded width and height, not its pixels, and crop
+    to the chosen ratio directly.
+    </p>
+    <p>
+    Auto detect also runs a second, independent check: it compares the video element's own
+    on-screen size against a handful of its parent elements, looking for one that fully contains
+    the video but is a noticeably different shape, with a dark background of its own, rather
+    than an ordinary part of the page's design. This check only reads element sizes (from the
+    browser's own layout engine) and computed background colors, both just numbers, never element
+    text, images, links, or any other content. Like everything else here, it is used immediately
+    to decide on a crop and is never written to storage, never leaves your device, and never
+    reaches any server.
+    </p>
+    <p>
+    On sites that serve video through a protected or DRM-secured rendering path, the browser
+    itself blocks pixel access, and the pixel-based check fails quietly with no result there
+    (fixed ratio modes and the layout-based check are unaffected, since they never read pixels).
+    </p>
+
+    <h2>What the extension accesses on YouTube and YouTube Music, and why</h2>
+    <p>
+    The Quality, Speed, and Continue features run only on <code>www.youtube.com</code> and
+    <code>music.youtube.com</code>, and only while their own switch is on. Quality and Speed
+    call the YouTube player's own methods to choose a video quality and a playback speed, and
+    read the player's list of available qualities and the current video's identifier to do so.
+    Speed skips YouTube Shorts and ads. None of that information is stored or sent anywhere.
+    </p>
+    <p>
+    Continue listens for the event YouTube itself raises when it opens a prompt. If that prompt
+    is the "Continue watching?" one, and you have not clicked or pressed a key on the page for
+    5 seconds, the extension closes it and resumes playback. To know whether you are there, it
+    notes the time of your last click or key press. That time is held in memory only for as
+    long as the page is open, it is never written to storage, and the extension does not record
+    what you clicked or typed.
+    </p>
+
+    <h2>Link to letalab.eu</h2>
+    <p>
+    The extension's popup includes a plain link to
+    <a href="https://letalab.eu" target="_blank" rel="noopener noreferrer">letalab.eu</a>,
+    which opens in a new browser tab. The link itself carries no tracking script or tracking
+    parameters - clicking it is no different from typing the address yourself. Once you're
+    on that site, its own privacy practices apply, separately from this extension.
+    </p>
+
+    <h2>Third parties</h2>
+    <p>
+    We do not share data with any third party, because we do not collect any data to share.
+    The extension embeds no third-party analytics, advertising, or tracking scripts, and
+    loads no remote code - every file that runs is shipped inside the extension package
+    itself.
+    </p>
+
+    <h2>Permissions</h2>
+    <p>
+    The extension requests the <code>storage</code> permission (to remember your settings). It
+    also runs a content script on all sites and frames, which is what lets UltraWide find and
+    crop a video wherever it happens to be playing, and two more content scripts on
+    <code>www.youtube.com</code> and <code>music.youtube.com</code> only, for Quality, Speed, and
+    Continue. It does not separately request the broader <code>host_permissions</code> grant -
+    the content scripts' own site lists already cover what is needed. Nothing else is requested:
+    no <code>tabs</code>, no <code>activeTab</code>, no <code>cookies</code>, no
+    <code>scripting</code>, no <code>webRequest</code>. The Firefox build also declares to
+    Firefox, through the <code>data_collection_permissions</code> key of its manifest, that it
+    collects no data at all (<code>none</code>).
+    </p>
+
+    <h2>Security</h2>
+    <p>
+    The extension's full source ships inside the package you install - nothing is downloaded
+    or evaluated at runtime. We welcome responsible security review; if you find a problem,
+    please report it privately and with enough detail to reproduce it, via the contact
+    below.
+    </p>
+
+    <h2>Children's privacy</h2>
+    <p>
+    The extension is not directed at children and does not knowingly collect information
+    from anyone, regardless of age, since it does not collect information at all.
+    </p>
+
+    <h2>Changes to this policy</h2>
+    <p>
+    If this extension's data practices ever change, this page will be updated before the
+    change takes effect, and the "Last updated" date above will be revised accordingly.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+    Questions about this policy, the extension, or a security report can be sent via
+    <a href="https://letalab.eu" target="_blank" rel="noopener noreferrer">letalab.eu</a>.
+    </p>
+  </main>
+</body>
+</html>

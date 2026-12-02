@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Leta All-in-One Video",
+  "version": "4.0.0",
+  "description": "Set YouTube quality and playback speed once, crop black bars on any video to fill ultrawide screens, and skip Continue watching.",
+  "permissions": ["storage"],
+  "background": {
+    "scripts": ["shared-constants.js", "background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "all_frames": true,
+      "run_at": "document_idle",
+      "js": ["shared-constants.js", "content-ultrawide.js"],
+      "css": ["content-ultrawide.css"]
+    },
+    {
+      "matches": ["*://www.youtube.com/*", "*://music.youtube.com/*"],
+      "run_at": "document_idle",
+      "js": ["shared-constants.js", "content-youtube.js"]
+    },
+    {
+      "matches": ["*://www.youtube.com/*", "*://music.youtube.com/*"],
+      "run_at": "document_idle",
+      "world": "MAIN",
+      "js": ["content-youtube-main.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Leta All-in-One Video",
+    "default_icon": {
+      "16": "icons/LetaAllInOneVideo-16.png",
+      "32": "icons/LetaAllInOneVideo-32.png",
+      "48": "icons/LetaAllInOneVideo-48.png",
+      "128": "icons/LetaAllInOneVideo-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/LetaAllInOneVideo-16.png",
+    "32": "icons/LetaAllInOneVideo-32.png",
+    "48": "icons/LetaAllInOneVideo-48.png",
+    "128": "icons/LetaAllInOneVideo-128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "leta-all-in-one-video@letalab.eu",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  }
+}
